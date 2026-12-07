@@ -4,7 +4,7 @@ This is my **Data Mining semester project**, where I explore whether machine lea
 
 The project was completed as an academic machine-learning exercise, not as a clinical prediction system.
 
-## Project overview
+## Project overview:
 
 The goal is to predict whether a patient's **estimated glomerular filtration rate (eGFR) will decrease by at least 40% from baseline at the Week 52 visit**.
 
@@ -14,7 +14,7 @@ The goal is to predict whether a patient's **estimated glomerular filtration rat
 
 This is a **one-year eGFR-decline classification task**. It does not establish sustained CKD progression, diagnose CKD, or demonstrate treatment effects.
 
-## Dataset
+## Dataset:
 
 I used the **SMART-C Longitudinal eGFR Trajectory and Survival Benchmark Dataset**, available on [Mendeley Data](https://data.mendeley.com/datasets/xkc9x7v2sr/1).
 
@@ -62,7 +62,7 @@ I evaluated the models with accuracy, precision, recall, F1-score, ROC-AUC, conf
 
 I used **Random Forest feature importance** and **SHAP** to explain which baseline features influenced predictions. The explainability notebook includes a global importance chart, a SHAP beeswarm plot, an individual waterfall plot, and an importance comparison table.
 
-## Model results
+## Model results:
 
 Results below come from the held-out test set of **873 patients**, including **94 positive cases**.
 
@@ -74,7 +74,7 @@ Results below come from the held-out test set of **873 patients**, including **9
 
 **What I learned:** Random Forest achieved the highest F1-score at the tested decision threshold, while XGBoost had the highest recall and ROC-AUC. These are results from one train-test split, so I do not treat the small differences as proof that one model will always perform better.
 
-### Explainability finding
+### Explainability finding:
 
 In Random Forest's built-in feature importance, **baseline eGFR** ranked first (importance approximately **0.734**). Screening eGFR categories also contributed, but they overlap with baseline kidney-function information. Feature importance and SHAP describe **model behavior**, not medical causes.
 
@@ -97,11 +97,11 @@ In Random Forest's built-in feature importance, **baseline eGFR** ranked first (
 └── README.md
 ```
 
-## Tools and libraries
+## Tools and libraries:
 
 Python, Jupyter Notebook, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, XGBoost, and SHAP.
 
-## Limitations
+## Limitations:
 
 - The prediction target is **a single Week 52 eGFR decline**, not confirmed sustained CKD progression.
 - The dataset has **few baseline predictors** and lacks several clinical variables proposed initially, such as age, blood pressure, hemoglobin, and diabetes status.
